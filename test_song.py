@@ -1,4 +1,4 @@
-"""(Incomplete) Tests for Song class."""
+"""Tests for Song class."""
 from song import Song
 
 
@@ -40,6 +40,12 @@ def run_tests():
     print(initial_song)
     assert initial_song.is_learned
 
+    # Test classic songs, including the boundary year
+    print("Test is_classic:")
+    assert not initial_song.is_classic()
+    assert unlearned_song.is_classic()
+    assert Song("Bohemian Rhapsody", "Queen", 1975).is_classic()
+    assert not Song("Hotel California", "Eagles", 1976).is_classic()
 
 
 run_tests()
