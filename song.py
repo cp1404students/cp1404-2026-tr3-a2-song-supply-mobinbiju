@@ -3,6 +3,7 @@ CP1404 Assignment 2 - Song Supply 2.0
 Song class to store the details of a single song.
 """
 
+CLASSIC_YEAR = 1975
 
 class Song:
     """Represent a song with a title, artist, year and learned status."""
@@ -26,3 +27,7 @@ class Song:
     def mark_unlearned(self):
         """Mark the song as unlearned."""
         self.is_learned = False
+
+    def is_classic(self):
+        """Determine if the song is a classic (released in or before the classic year)."""
+        return self.year <= CLASSIC_YEAR
