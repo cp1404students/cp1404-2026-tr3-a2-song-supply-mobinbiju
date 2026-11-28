@@ -12,6 +12,19 @@ def run_tests():
     print(song_collection)
     assert not song_collection.songs  # an empty list is considered False
 
+    # Test counting learned and unlearned songs in a known collection
+    print("Test counting learned and unlearned songs:")
+    known_collection = SongCollection()
+    assert known_collection.count_unlearned_songs() == 0
+    assert known_collection.count_learned_songs() == 0
+    known_collection.add_song(Song("Heartbreak Hotel", "Elvis Presley", 1956, False))
+    known_collection.add_song(Song("Amazing Grace", "John Newton", 1779, False))
+    known_collection.add_song(Song("Macarena", "Los Del Rio", 1996, True))
+    print(known_collection)
+    assert len(known_collection.songs) == 3
+    assert known_collection.count_unlearned_songs() == 2
+    assert known_collection.count_learned_songs() == 1
+
     # Test loading songs
     print("Test loading songs:")
     song_collection.load_songs('songs.json')
