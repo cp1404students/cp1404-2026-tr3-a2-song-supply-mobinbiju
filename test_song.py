@@ -16,7 +16,19 @@ def run_tests():
 
     # Test initial-value song
     initial_song = Song("My Happiness", "Powderfinger", 1996, True)
-    # TODO: Write tests to show this initialisation works
+    print("Test initial-value song:")
+    print(initial_song)
+    assert initial_song.title == "My Happiness"
+    assert initial_song.artist == "Powderfinger"
+    assert initial_song.year == 1996
+    assert initial_song.is_learned
+
+    # Test string representation of learned and unlearned songs
+    print("Test __str__:")
+    assert str(initial_song) == "My Happiness by Powderfinger (1996) (learned)"
+    unlearned_song = Song("Heartbreak Hotel", "Elvis Presley", 1956, False)
+    print(unlearned_song)
+    assert str(unlearned_song) == "Heartbreak Hotel by Elvis Presley (1956)"
 
     # TODO: Add more tests, as appropriate, for each method
 
