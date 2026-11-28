@@ -13,3 +13,8 @@ class Song:
         self.artist = artist
         self.year = year
         self.is_learned = is_learned
+
+    def __str__(self):
+        """Return a string showing the song details and learned status."""
+        learned_label = " (learned)" if self.is_learned else ""
+        return f"{self.title} by {self.artist} ({self.year}){learned_label}"
