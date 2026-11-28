@@ -18,3 +18,11 @@ class Song:
         """Return a string showing the song details and learned status."""
         learned_label = " (learned)" if self.is_learned else ""
         return f"{self.title} by {self.artist} ({self.year}){learned_label}"
+
+    def mark_learned(self):
+        """Mark the song as learned."""
+        self.is_learned = True
+
+    def mark_unlearned(self):
+        """Mark the song as unlearned."""
+        self.is_learned = False
