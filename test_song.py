@@ -30,7 +30,16 @@ def run_tests():
     print(unlearned_song)
     assert str(unlearned_song) == "Heartbreak Hotel by Elvis Presley (1956)"
 
-    # TODO: Add more tests, as appropriate, for each method
+    # Test marking a song as unlearned then learned again
+    print("Test mark_unlearned and mark_learned:")
+    initial_song.mark_unlearned()
+    print(initial_song)
+    assert not initial_song.is_learned
+    assert str(initial_song) == "My Happiness by Powderfinger (1996)"
+    initial_song.mark_learned()
+    print(initial_song)
+    assert initial_song.is_learned
+
 
 
 run_tests()
