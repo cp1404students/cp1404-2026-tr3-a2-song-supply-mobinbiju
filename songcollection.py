@@ -3,6 +3,9 @@ CP1404 Assignment 2 - Song Supply 2.0
 SongCollection class to store and manage a list of Song objects.
 """
 
+import json
+
+from song import Song
 
 class SongCollection:
     """Represent a collection of Song objects."""
@@ -26,3 +29,11 @@ class SongCollection:
     def count_learned_songs(self):
         """Return the number of songs that have been learned."""
         return len(self.songs) - self.count_unlearned_songs()
+
+    def load_songs(self, filename):
+        """Load songs from a JSON file into the collection as Song objects."""
+        with open(filename, "r", encoding="utf-8") as in_file:
+            song_records = json.load(in_file)
+        for song_record in song_records:
+            song = Song(song_record["title"], song_record["artist"], song_record["year"], song_record["is_learned"])
+            self.add_song(song)
