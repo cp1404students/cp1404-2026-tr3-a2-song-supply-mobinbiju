@@ -1,7 +1,8 @@
-"""(Incomplete) Tests for SongCollection class."""
+"""Tests for SongCollection class."""
+import os
+
 from song import Song
 from songcollection import SongCollection
-
 
 def run_tests():
     """Test SongCollection class."""
@@ -77,7 +78,15 @@ def run_tests():
     print(tied_collection)
     assert [song.title for song in tied_collection.songs] == ["Help!", "Yesterday"]
 
-    # TODO: Add more tests, as appropriate, for each method
-
+    # Test saving songs then loading them back into a new collection
+    print("Test saving and loading songs:")
+    test_filename = "test_songs.json"
+    song_collection.save_songs(test_filename)
+    loaded_collection = SongCollection()
+    loaded_collection.load_songs(test_filename)
+    os.remove(test_filename)
+    print(loaded_collection)
+    assert str(loaded_collection) == str(song_collection)
+    assert loaded_collection.count_learned_songs() == song_collection.count_learned_songs()
 
 run_tests()
