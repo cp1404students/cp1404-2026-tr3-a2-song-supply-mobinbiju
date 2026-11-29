@@ -4,6 +4,7 @@ SongCollection class to store and manage a list of Song objects.
 """
 
 import json
+from operator import attrgetter
 
 from song import Song
 
@@ -37,3 +38,7 @@ class SongCollection:
         for song_record in song_records:
             song = Song(song_record["title"], song_record["artist"], song_record["year"], song_record["is_learned"])
             self.add_song(song)
+
+    def sort(self, key):
+        """Sort songs by the given attribute key, then by title."""
+        self.songs.sort(key=attrgetter(key, "title"))
