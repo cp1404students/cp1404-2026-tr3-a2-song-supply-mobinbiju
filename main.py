@@ -11,6 +11,7 @@ from kivy.lang import Builder
 from kivy.properties import ListProperty, StringProperty
 from kivy.uix.button import Button
 
+from song import Song
 from songcollection import SongCollection
 
 FILENAME = "songs.json"
@@ -91,12 +92,38 @@ class SongSupplyApp(App):
         self.update_song_button(instance)
         self.update_songs_count()
 
+    def handle_add_song(self):
+        """Add a new song from the input fields if they are all valid."""
+        title = self.root.ids.title_input.text.strip()
+        artist = self.root.ids.artist_input.text.strip()
+        year_text = self.root.ids.year_input.text.strip()
+        if not title or not artist or not year_text:
+            self.status_text = "Please complete every field"
+            return
+        try:
+            year = int(year_text)
+        except ValueError:
+            self.status_text = "Enter a valid number"
+            return
+        if year <= 0:
+            self.status_text = "The year must be > 0"
+            return
+        new_song = Song(title, artist, year)
+        self.song_collection.add_song(new_song)
+        self.root.ids.songs_box.add_widget(self.create_song_button(new_song))
+        self.update_songs_count()
+        self.handle_clear()
+
     def handle_clear(self):
         """Clear all input fields and the status label."""
         self.root.ids.title_input.text = ""
         self.root.ids.artist_input.text = ""
         self.root.ids.year_input.text = ""
         self.status_text = ""
+
+    def on_stop(self):
+        """Save the songs to the JSON file when the app closes."""
+        self.song_collection.save_songs(FILENAME)
 
 
 if __name__ == '__main__':
