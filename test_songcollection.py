@@ -31,10 +31,17 @@ def run_tests():
     print(song_collection)
     assert song_collection.songs  # assuming file is non-empty, non-empty list is considered True
 
+    assert all(isinstance(song, Song) for song in song_collection.songs)
+    number_of_loaded_songs = len(song_collection.songs)
+    assert song_collection.count_learned_songs() + song_collection.count_unlearned_songs() == number_of_loaded_songs
+
     # Test adding a new Song with values
     print("Test adding new song:")
     song_collection.add_song(Song("My Happiness", "Powderfinger", 1996, True))
     print(song_collection)
+
+    assert len(song_collection.songs) == number_of_loaded_songs + 1
+    assert song_collection.songs[-1].title == "My Happiness"
 
     # Test sorting songs
     print("Test sorting - year:")
