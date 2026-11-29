@@ -7,6 +7,8 @@ BoxLayout:
             text: "Sort"
         Spinner:
             id: sort_spinner
+            values: app.sort_labels
+            on_text: app.sort_songs(self.text)
         Label:
             text: "Add New Song"
         Label:
@@ -33,7 +35,7 @@ BoxLayout:
             text: "Clear"
     BoxLayout:
         orientation: "vertical"
-                Label:
+        Label:
             text: app.songs_count_text
             size_hint_y: 0.1
         BoxLayout:

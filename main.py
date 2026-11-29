@@ -8,7 +8,7 @@ GitHub URL: https://github.com/cp1404students/cp1404-2026-tr3-a2-song-supply-mob
 
 from kivy.app import App
 from kivy.lang import Builder
-from kivy.properties import StringProperty
+from kivy.properties import ListProperty, StringProperty
 from kivy.uix.button import Button
 
 from songcollection import SongCollection
@@ -16,12 +16,16 @@ from songcollection import SongCollection
 FILENAME = "songs.json"
 LEARNED_COLOUR = (0.35, 0.18, 0.35, 1)
 UNLEARNED_COLOUR = (0, 0.35, 0.18, 1)
+SORT_LABEL_TO_KEY = {"Artist": "artist", "Title": "title", "Year": "year", "Learned": "is_learned"}
+DEFAULT_SORT_LABEL = "Artist"
 
 
 class SongSupplyApp(App):
     """Kivy app to display, sort, add and learn songs from a SongCollection."""
+
     songs_count_text = StringProperty()
     status_text = StringProperty()
+    sort_labels = ListProperty()
 
     def __init__(self, **kwargs):
         """Construct the main app with a single SongCollection."""
@@ -32,10 +36,17 @@ class SongSupplyApp(App):
         """Build the Kivy app from the kv file and load the songs."""
         self.title = "Song Supply 2.0 by Mobin Biju"
         self.root = Builder.load_file("app.kv")
+        self.sort_labels = list(SORT_LABEL_TO_KEY)
         self.song_collection.load_songs(FILENAME)
-        self.create_song_buttons()
+        # Setting the spinner text calls sort_songs, which creates the song buttons
+        self.root.ids.sort_spinner.text = DEFAULT_SORT_LABEL
         self.status_text = f"Loaded {len(self.song_collection.songs)} songs from {FILENAME}"
         return self.root
+
+    def sort_songs(self, sort_label):
+        """Sort the songs by the attribute matching the chosen sort label and recreate the song buttons."""
+        self.song_collection.sort(SORT_LABEL_TO_KEY[sort_label])
+        self.create_song_buttons()
 
     def create_song_buttons(self):
         """Create a button for each song in the collection."""
