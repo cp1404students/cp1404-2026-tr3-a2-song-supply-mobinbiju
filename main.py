@@ -1,17 +1,23 @@
 """
-Name:
-Date Started:
-Brief Project Description:
-GitHub URL:
+Name: Mobin Biju
+Date Started: 28/11/2026
+Brief Project Description: Song Supply 2.0 is a Kivy GUI program that uses the Song and SongCollection classes
+to manage a list of songs to learn. Songs can be sorted, added and marked as learned or unlearned.
+GitHub URL: https://github.com/cp1404students/cp1404-2026-tr3-a2-song-supply-mobinbiju
 """
-# TODO: Create your main program in this file
 
 from kivy.app import App
+from kivy.lang import Builder
 
 
 class SongSupplyApp(App):
-    """..."""
-    pass
+    """Kivy app to display, sort, add and learn songs from a SongCollection."""
+
+    def build(self):
+        """Build the Kivy app from the kv file."""
+        self.title = "Song Supply 2.0 by Mobin Biju"
+        self.root = Builder.load_file("app.kv")
+        return self.root
 
 
 if __name__ == '__main__':
