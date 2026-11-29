@@ -42,3 +42,10 @@ class SongCollection:
     def sort(self, key):
         """Sort songs by the given attribute key, then by title."""
         self.songs.sort(key=attrgetter(key, "title"))
+
+    def save_songs(self, filename):
+        """Save all songs in the collection to a JSON file."""
+        song_records = [{"title": song.title, "artist": song.artist, "year": song.year, "is_learned": song.is_learned}
+                        for song in self.songs]
+        with open(filename, "w", encoding="utf-8") as out_file:
+            json.dump(song_records, out_file)
