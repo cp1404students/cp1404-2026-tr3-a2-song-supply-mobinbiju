@@ -1,15 +1,17 @@
 """
-CP1404 Assignment 1 - Song Supply
+CP1404 Assignment 2 - Song Supply 2.0 (console version)
 Name: Mobin Biju
+Console program that uses the Song and SongCollection classes to manage a list of songs to learn.
 """
 
 import random
-from operator import itemgetter
 
-FILENAME = "songs.csv"
+from song import Song
+from songcollection import SongCollection
+
+FILENAME = "songs.json"
 CLASSIC_YEAR = 1975
-LEARNED = "l"
-UNLEARNED = "u"
+SORT_KEY = "year"
 
 MENU = """D - Display songs
 R - Recommend a random song
@@ -20,87 +22,52 @@ Q - Quit"""
 
 def main():
     """Manage the song supply program."""
-    print("Song Supply 1.0 - by Mobin Biju")
-    songs = load_songs(FILENAME)
-    print(f"{len(songs)} songs loaded")
+    print("Song Supply 2.0 - by Mobin Biju")
+    song_collection = SongCollection()
+    song_collection.load_songs(FILENAME)
+    print(f"{len(song_collection.songs)} songs loaded")
 
     print(MENU)
     choice = input(">>> ").upper()
 
     while choice != "Q":
         if choice == "D":
-            display_songs(songs)
+            display_songs(song_collection)
         elif choice == "R":
-            recommend_song(songs)
+            recommend_song(song_collection)
         elif choice == "A":
-            add_song(songs)
+            add_new_song(song_collection)
         elif choice == "C":
-            complete_song(songs)
+            complete_song(song_collection)
         else:
             print("Invalid menu choice")
 
         print(MENU)
         choice = input(">>> ").upper()
 
-    save_songs(FILENAME, songs)
-    print(f"{len(songs)} songs saved to {FILENAME}")
+    song_collection.sort(SORT_KEY)
+    song_collection.save_songs(FILENAME)
+    print(f"{len(song_collection.songs)} songs saved to {FILENAME}")
     print("Enjoy the music!")
 
 
-def load_songs(filename):
-    """Read song details from a CSV file."""
-    songs = []
-
-    try:
-        with open(filename, "r") as in_file:
-            for line in in_file:
-                song = line.strip().split(",")
-                song[2] = int(song[2])
-                songs.append(song)
-
-    except FileNotFoundError:
-        print(f"ERROR: '{filename}' not found")
-
-    return songs
-
-
-def sort_songs(songs):
-    """Sort songs by release year followed by title."""
-    songs.sort(key=itemgetter(2, 0))
-
-
-def save_songs(filename, songs):
-    """Write the sorted song collection to a CSV file."""
-    sort_songs(songs)
-
-    with open(filename, "w") as out_file:
-        for title, artist, year, status in songs:
-            print(f"{title},{artist},{year},{status}", file=out_file)
-
-
-def get_unlearned_songs(songs):
+def get_unlearned_songs(song_collection):
     """Return songs that are yet to be learned."""
-    remaining_songs = []
-
-    for song in songs:
-        if song[3] == UNLEARNED:
-            remaining_songs.append(song)
-
-    return remaining_songs
+    return [song for song in song_collection.songs if not song.is_learned]
 
 
-def display_songs(songs):
+def display_songs(song_collection):
     """Show the song collection and learning progress."""
-    if not songs:
+    if not song_collection.songs:
         print("No songs")
     else:
-        sort_songs(songs)
+        song_collection.sort(SORT_KEY)
 
-        for index, song in enumerate(songs, 1):
-            display_song(index, song)
+        for number, song in enumerate(song_collection.songs, 1):
+            display_song(number, song)
 
-        remaining_count = len(get_unlearned_songs(songs))
-        learned_count = len(songs) - remaining_count
+        remaining_count = len(get_unlearned_songs(song_collection))
+        learned_count = len(song_collection.songs) - remaining_count
 
         print(f"{learned_count} songs learned, "
               f"{remaining_count} songs still to learn")
@@ -108,62 +75,60 @@ def display_songs(songs):
 
 def display_song(number, song):
     """Display an individual song with its status."""
-    title, artist, year, status = song
-
-    if status == UNLEARNED:
-        marker = "*"
-    else:
+    if song.is_learned:
         marker = " "
+    else:
+        marker = "*"
 
-    if year <= CLASSIC_YEAR:
+    if song.year <= CLASSIC_YEAR:
         classic_label = " (classic)"
     else:
         classic_label = ""
 
-    print(f"{number:2}. {marker} {title:25} - "
-          f"{artist:20} {year}{classic_label}")
+    print(f"{number:2}. {marker} {song.title:25} - "
+          f"{song.artist:20} {song.year}{classic_label}")
 
 
-def recommend_song(songs):
+def recommend_song(song_collection):
     """Suggest a randomly selected unlearned song."""
-    remaining_songs = get_unlearned_songs(songs)
+    remaining_songs = get_unlearned_songs(song_collection)
 
     if remaining_songs:
         song = random.choice(remaining_songs)
-        print(f"Let's learn... {song[0]} by {song[1]}")
+        print(f"Let's learn... {song.title} by {song.artist}")
     else:
         print("No songs to learn")
 
 
-def add_song(songs):
-    """Collect details and append a song to the collection."""
+def add_new_song(song_collection):
+    """Collect details and add a new song to the collection."""
     print("Enter details for a new song")
 
     title = get_required_text("Title: ")
     artist = get_required_text("Artist: ")
     year = get_positive_integer("Year: ")
 
-    songs.append([title, artist, year, UNLEARNED])
+    song_collection.add_song(Song(title, artist, year, False))
 
     print(f"{title} by {artist} ({year}) added to supply of songs")
 
 
-def complete_song(songs):
+def complete_song(song_collection):
     """Update the learning status of a selected song."""
-    remaining_songs = get_unlearned_songs(songs)
+    remaining_songs = get_unlearned_songs(song_collection)
 
     if remaining_songs:
-        sort_songs(songs)
+        song_collection.sort(SORT_KEY)
         print("Enter the number of a song to mark as learned")
 
-        index = get_song_index(len(songs))
-        song = songs[index]
+        index = get_song_index(len(song_collection.songs))
+        song = song_collection.songs[index]
 
-        if song[3] == UNLEARNED:
-            song[3] = LEARNED
-            print(f"{song[0]} by {song[1]} learned")
-        else:
+        if song.is_learned:
             print("You have already learned that song")
+        else:
+            song.is_learned = True
+            print(f"{song.title} by {song.artist} learned")
     else:
         print("No songs to learn")
 
