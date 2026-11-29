@@ -47,7 +47,35 @@ def run_tests():
     print("Test sorting - year:")
     song_collection.sort("year")
     print(song_collection)
-    # TODO: Add more sorting tests
+    years = [song.year for song in song_collection.songs]
+    assert years == sorted(years)
+
+    print("Test sorting - title:")
+    song_collection.sort("title")
+    print(song_collection)
+    titles = [song.title for song in song_collection.songs]
+    assert titles == sorted(titles)
+
+    print("Test sorting - artist:")
+    song_collection.sort("artist")
+    print(song_collection)
+    artists = [song.artist for song in song_collection.songs]
+    assert artists == sorted(artists)
+
+    print("Test sorting - is_learned (unlearned songs first):")
+    song_collection.sort("is_learned")
+    print(song_collection)
+    learned_statuses = [song.is_learned for song in song_collection.songs]
+    assert learned_statuses == sorted(learned_statuses)
+
+    # Test songs with the same key are then sorted by title
+    print("Test sorting by key then title:")
+    tied_collection = SongCollection()
+    tied_collection.add_song(Song("Yesterday", "The Beatles", 1965, False))
+    tied_collection.add_song(Song("Help!", "The Beatles", 1965, False))
+    tied_collection.sort("year")
+    print(tied_collection)
+    assert [song.title for song in tied_collection.songs] == ["Help!", "Yesterday"]
 
     # TODO: Add more tests, as appropriate, for each method
 
