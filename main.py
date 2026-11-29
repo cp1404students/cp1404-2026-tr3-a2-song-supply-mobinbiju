@@ -8,10 +8,13 @@ GitHub URL: https://github.com/cp1404students/cp1404-2026-tr3-a2-song-supply-mob
 
 from kivy.app import App
 from kivy.lang import Builder
+from kivy.properties import StringProperty
 
 
 class SongSupplyApp(App):
     """Kivy app to display, sort, add and learn songs from a SongCollection."""
+    songs_count_text = StringProperty()
+    status_text = StringProperty()
 
     def build(self):
         """Build the Kivy app from the kv file."""
