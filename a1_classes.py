@@ -65,11 +65,8 @@ def display_songs(song_collection):
         for number, song in enumerate(song_collection.songs, 1):
             display_song(number, song)
 
-        remaining_count = len(get_unlearned_songs(song_collection))
-        learned_count = len(song_collection.songs) - remaining_count
-
-        print(f"{learned_count} songs learned, "
-              f"{remaining_count} songs still to learn")
+        print(f"{song_collection.count_learned_songs()} songs learned, "
+              f"{song_collection.count_unlearned_songs()} songs still to learn")
 
 
 def display_song(number, song):
@@ -114,9 +111,7 @@ def add_new_song(song_collection):
 
 def complete_song(song_collection):
     """Update the learning status of a selected song."""
-    remaining_songs = get_unlearned_songs(song_collection)
-
-    if remaining_songs:
+    if song_collection.count_unlearned_songs() > 0:
         song_collection.sort(SORT_KEY)
         print("Enter the number of a song to mark as learned")
 
