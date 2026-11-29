@@ -91,6 +91,13 @@ class SongSupplyApp(App):
         self.update_song_button(instance)
         self.update_songs_count()
 
+    def handle_clear(self):
+        """Clear all input fields and the status label."""
+        self.root.ids.title_input.text = ""
+        self.root.ids.artist_input.text = ""
+        self.root.ids.year_input.text = ""
+        self.status_text = ""
+
 
 if __name__ == '__main__':
     SongSupplyApp().run()
