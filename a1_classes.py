@@ -10,7 +10,6 @@ from song import Song
 from songcollection import SongCollection
 
 FILENAME = "songs.json"
-CLASSIC_YEAR = 1975
 SORT_KEY = "year"
 
 MENU = """D - Display songs
@@ -80,7 +79,7 @@ def display_song(number, song):
     else:
         marker = "*"
 
-    if song.year <= CLASSIC_YEAR:
+    if song.is_classic():
         classic_label = " (classic)"
     else:
         classic_label = ""
@@ -127,7 +126,7 @@ def complete_song(song_collection):
         if song.is_learned:
             print("You have already learned that song")
         else:
-            song.is_learned = True
+            song.mark_learned()
             print(f"{song.title} by {song.artist} learned")
     else:
         print("No songs to learn")
