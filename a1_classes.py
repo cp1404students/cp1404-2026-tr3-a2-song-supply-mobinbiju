@@ -50,8 +50,8 @@ def main():
     print("Enjoy the music!")
 
 
-def get_unlearned_songs(song_collection):
-    """Return songs that are yet to be learned."""
+def find_unlearned_songs(song_collection):
+    """Return a list of the songs in the collection that are yet to be learned."""
     return [song for song in song_collection.songs if not song.is_learned]
 
 
@@ -87,7 +87,7 @@ def display_song(number, song):
 
 def recommend_song(song_collection):
     """Suggest a randomly selected unlearned song."""
-    remaining_songs = get_unlearned_songs(song_collection)
+    remaining_songs = find_unlearned_songs(song_collection)
 
     if remaining_songs:
         song = random.choice(remaining_songs)
@@ -104,13 +104,13 @@ def add_new_song(song_collection):
     artist = get_required_text("Artist: ")
     year = get_positive_integer("Year: ")
 
-    song_collection.add_song(Song(title, artist, year, False))
+    song_collection.add_song(Song(title, artist, year))
 
     print(f"{title} by {artist} ({year}) added to supply of songs")
 
 
 def complete_song(song_collection):
-    """Update the learning status of a selected song."""
+    """Mark a song chosen by the user as learned."""
     if song_collection.count_unlearned_songs() > 0:
         song_collection.sort(SORT_KEY)
         print("Enter the number of a song to mark as learned")
