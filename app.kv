@@ -1,2 +1,35 @@
-# TODO: Create your Kivy layout in the kv language here
 BoxLayout:
+    orientation: "horizontal"
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_x: 0.3
+        Label:
+            text: "Sort"
+        Spinner:
+            id: sort_spinner
+        Label:
+            text: "Add New Song"
+        Label:
+            text: "Title"
+        TextInput:
+            id: title_input
+            multiline: False
+            write_tab: False
+        Label:
+            text: "Artist"
+        TextInput:
+            id: artist_input
+            multiline: False
+            write_tab: False
+        Label:
+            text: "Year"
+        TextInput:
+            id: year_input
+            multiline: False
+            write_tab: False
+        Button:
+            text: "Add Song"
+        Button:
+            text: "Clear"
+    BoxLayout:
+        orientation: "vertical"
