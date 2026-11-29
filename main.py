@@ -49,6 +49,7 @@ class SongSupplyApp(App):
         """Return a new button linked to the given song."""
         song_button = Button(background_normal="")
         song_button.song = song
+        song_button.bind(on_release=self.handle_song_press)
         self.update_song_button(song_button)
         return song_button
 
@@ -63,6 +64,21 @@ class SongSupplyApp(App):
         """Update the top status label with the number of songs to learn and learned."""
         self.songs_count_text = (f"{self.song_collection.count_unlearned_songs()} songs to learn, "
                                  f"{self.song_collection.count_learned_songs()} songs learned")
+
+    def handle_song_press(self, instance):
+        """Toggle the learned status of the pressed song and show a message about it."""
+        song = instance.song
+        if song.is_learned:
+            song.mark_unlearned()
+            message = f"You need to learn {song.title}"
+        else:
+            song.mark_learned()
+            message = f"You have learned {song.title}"
+        if song.is_classic():
+            message += " (classic)"
+        self.status_text = message
+        self.update_song_button(instance)
+        self.update_songs_count()
 
 
 if __name__ == '__main__':
